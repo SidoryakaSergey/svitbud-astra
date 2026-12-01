@@ -1,0 +1,302 @@
+/*
+Theme Name:   Astra Child - Світ-Буд
+Theme URI:    https://svit-bud.com
+Description:  Дочірня тема Astra для інтернет-магазину СВІТ-БУД електро
+Author:       Svit-Bud
+Template:     astra
+Version:      1.0.0
+Text Domain:  astra-child-svitbud
+*/
+
+/* ==========================================================================
+   1. Змінні (змінюйте кольори тільки тут)
+   ========================================================================== */
+:root {
+  --sb-main: #0ab5b5; /* бірюзовий: кнопки, ціни, футер (підібрати пипеткою з логотипа) */
+  --sb-dark: #4a4a4a; /* верхня смуга, текст */
+  --sb-bg: #f7f7f7; /* фон секцій */
+  --sb-border: #e6e6e6; /* рамки карток */
+  --sb-radius: 6px;
+}
+
+/* ==========================================================================
+   2. Глобальні елементи
+   ========================================================================== */
+
+/* ==========================================================================
+   3. Шапка і футер
+   ========================================================================== */
+.sb-catalog-btn > a.menu-link {
+  background: var(--sb-main);
+  color: #fff !important;
+  border-radius: var(--sb-radius);
+  padding: 10px 16px !important;
+  font-weight: 600;
+  font-size: 14px;
+}
+.sb-catalog-btn > a.menu-link:hover {
+  background: #089494;
+}
+
+/* Кнопка «Каталог товарів» */
+.main-header-menu > .menu-item.sb-catalog-btn {
+  display: flex;
+  align-items: center;
+}
+.main-header-menu > .menu-item.sb-catalog-btn > a.menu-link {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  height: 44px;
+  line-height: 1;
+  padding: 0 20px !important;
+  background: var(--sb-main);
+  color: #fff !important;
+  border-radius: var(--sb-radius);
+  font-size: 14px;
+  font-weight: 600;
+}
+.main-header-menu > .menu-item.sb-catalog-btn > a.menu-link:hover {
+  background: #089494;
+}
+/* иконка-бургер слева от текста */
+.main-header-menu > .menu-item.sb-catalog-btn > a.menu-link::before {
+  content: "";
+  width: 16px;
+  height: 12px;
+  margin-right: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M0 1h16M0 6h16M0 11h16' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Поле поиска */
+.ast-search-menu-icon .search-form {
+  display: flex;
+  align-items: stretch;
+  padding: 0 !important;
+}
+.ast-search-menu-icon .search-field {
+  height: 44px;
+  border: 1px solid var(--sb-border);
+  border-right: 0;
+  border-radius: var(--sb-radius) 0 0 var(--sb-radius);
+}
+/* Кнопка поиска */
+.ast-search-menu-icon .search-form button.search-submit.normal-search {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  position: static !important;
+  width: 48px;
+  height: 44px;
+  margin: 0;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0 var(--sb-radius) var(--sb-radius) 0;
+  background: var(--sb-dark) !important;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.ast-search-menu-icon .search-form button.search-submit.normal-search:hover,
+.ast-search-menu-icon .search-form button.search-submit.normal-search:focus {
+  background: var(--sb-main) !important;
+}
+
+/* Лупа: белая, нужного размера, без своего фона */
+.ast-search-menu-icon .search-submit .astra-search-icon,
+.ast-search-menu-icon .search-submit .ast-icon,
+.ast-search-menu-icon .search-submit .ahfb-svg-iconset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+}
+.ast-search-menu-icon .search-submit svg {
+  width: 18px;
+  height: 18px;
+}
+.ast-search-menu-icon .search-submit svg path {
+  fill: #fff !important;
+}
+
+/* Цена возле корзины */
+.ast-site-header-cart .ast-woo-header-cart-info-wrap {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sb-dark);
+  padding-left: 8px;
+  white-space: nowrap;
+}
+
+/* Сумма корзины справа от значка */
+.ast-site-header-cart .ast-addon-cart-wrap {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+}
+.ast-site-header-cart .ast-woo-header-cart-info-wrap {
+  margin: 0;
+  padding: 0 0 0 10px; /* отступ от значка */
+}
+
+/* Плитки категорий */
+.sb-cat-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+.sb-cat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 14px 8px;
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius);
+  background: linear-gradient(#fff, #e9e9e9);
+  color: var(--sb-dark);
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.sb-cat-tile__icon img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+.sb-cat-tile:hover,
+.sb-cat-tile.is-active {
+  background: var(--sb-main);
+  border-color: var(--sb-main);
+  color: #fff;
+}
+/* тёмная иконка становится белой на бирюзовом фоне */
+.sb-cat-tile:hover .sb-cat-tile__icon img,
+.sb-cat-tile.is-active .sb-cat-tile__icon img {
+  filter: brightness(0) invert(1);
+}
+
+/* Планшет и телефон: горизонтальная прокрутка */
+@media (max-width: 921px) {
+  .sb-cat-tiles {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 6px;
+  }
+  .sb-cat-tile {
+    flex: 0 0 130px;
+  }
+}
+
+/* Убираем зазор между кнопкой каталога и поиском */
+.site-header-primary-section-center > .ast-builder-menu-2 {
+  padding-right: 0 !important;
+  margin-right: 0 !important;
+}
+.site-header-primary-section-center > .ast-header-search {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* Кнопка каталога: скругление только слева */
+.main-header-menu > .menu-item.sb-catalog-btn > a.menu-link {
+  border-radius: var(--sb-radius) 0 0 var(--sb-radius);
+}
+
+/* Поле поиска: слева без скругления */
+.ast-search-menu-icon .search-field {
+  border-radius: 0 !important;
+}
+
+/* Плитки категорий «квадратного» вида */
+/* Контейнер плиток */
+.sb-cat-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 20px 0;
+}
+
+/* Плитка */
+.sb-cat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 150px; /* вместо aspect-ratio */
+  padding: 12px;
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius);
+  background: linear-gradient(#fff, #ececec);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  color: var(--sb-dark);
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+.sb-cat-tile__icon img {
+  display: block;
+  width: auto;
+  height: 56px;
+}
+
+/* Растянуть элемент в Below Header на всю ширину */
+.site-below-header-wrap .site-header-section .ast-builder-layout-element {
+  flex: 1 1 100%;
+  width: 100%;
+}
+
+@media (max-width: 921px) {
+  .sb-cat-tile {
+    height: auto;
+    min-height: 110px;
+  }
+}
+
+/* ==========================================================================
+   4. Головна сторінка
+   ========================================================================== */
+
+/* ==========================================================================
+   5. Картка товару в каталозі (loop)
+   ========================================================================== */
+.woocommerce ul.products li.product .price {
+  color: var(--sb-main);
+  font-weight: 600;
+}
+
+.sb-loop-sku {
+  display: block;
+  font-size: 11px;
+  color: #9a9a9a;
+  margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   6. Сторінка категорії (фільтри, пагінація, SEO-текст, FAQ)
+   ========================================================================== */
+
+/* ==========================================================================
+   7. Сторінка товару (характеристики, документи, доставка)
+   ========================================================================== */
+
+/* ==========================================================================
+   8. Адаптив
+   ========================================================================== */
+@media (max-width: 921px) {
+}
+
+@media (max-width: 544px) {
+}
