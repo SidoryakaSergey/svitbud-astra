@@ -265,6 +265,136 @@ Text Domain:  astra-child-svitbud
   }
 }
 
+/* ===== Мега-меню каталога ===== */
+#masthead {
+  position: relative;
+}
+
+.site-primary-header-wrap {
+  position: relative;
+}
+
+.sb-mega-wrap {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 9999;
+  padding-top: 6px;
+  pointer-events: none; /* пустые боковые поля не мешают кликам */
+}
+.sb-mega-wrap.is-open {
+  display: block;
+}
+
+.sb-mega {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: 24% 24% 1fr;
+  max-width: 1440px; /* как контейнер сайта */
+  margin: 0 auto;
+  min-height: 480px;
+  background: #f7f7f7;
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+.sb-mega__col {
+  min-width: 0;
+}
+.sb-mega__col--2 {
+  background: #fff;
+  border-left: 1px solid var(--sb-border);
+  border-right: 1px solid var(--sb-border);
+}
+
+/* списки */
+.sb-mega__group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sb-mega__col--2 .sb-mega__group,
+.sb-mega__col--3 .sb-mega__group {
+  display: none;
+}
+.sb-mega__col--2 .sb-mega__group.is-active {
+  display: block;
+}
+.sb-mega__col--3 .sb-mega__group.is-active {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  align-content: start;
+  padding: 20px 30px;
+}
+
+.sb-mega li {
+  margin: 0;
+  border-bottom: 1px solid var(--sb-border);
+}
+.sb-mega li > a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  color: var(--sb-dark);
+  font-size: 17px;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.sb-mega li > a:hover,
+.sb-mega li.is-active > a {
+  color: var(--sb-main);
+}
+.sb-mega__col--1 li.is-active > a,
+.sb-mega__col--2 li.is-active > a {
+  background: #eee;
+}
+
+/* иконки 1 и 2 уровня */
+.sb-mega__icon {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  object-fit: contain;
+}
+
+/* стрелка у пунктов с вложенностью */
+.sb-mega li.has-children > a::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* 3 уровень: круглые превью */
+.sb-mega__col--3 li > a {
+  padding: 12px 0;
+  font-size: 17px;
+}
+.sb-mega__thumb {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ececec;
+}
+
+/* на планшете и телефоне панель не нужна (будет мобильное меню) */
+@media (max-width: 921px) {
+  .sb-mega-wrap {
+    display: none !important;
+  }
+}
+
 /* ==========================================================================
    4. Головна сторінка
    ========================================================================== */
